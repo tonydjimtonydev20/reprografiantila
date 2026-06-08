@@ -1,0 +1,134 @@
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contactos | Reprografia Ntila</title>
+ <link rel="icon" href="icons/icon-512.png" type="image/png">    
+
+<link rel="stylesheet" href="estilo.css">  
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script> 
+
+</head> 
+<body> 
+
+
+ <nav>
+  <div class="nav-logo">Reprografia <span>Ntila</span></div>
+
+  <ul class="nav-links">
+<li><a href="index.html">Início</a></li>
+<li><a href="servicos.html">Serviços</a></li>
+<li><a href="sobre.html">Sobre</a></li>
+<li><a href="contactos.html">Contactos</a></li> 
+<li><a href="galeria.html">Galeria</a></li>  
+  </ul> 
+</nav>  
+
+<!-- SECÇÃO CONTACTOS --> 
+ <!-- ── CONTATOS ── -->
+<section id="contatos">
+  <p class="section-label reveal">Fale connosco</p>
+  <h2 class="section-title reveal">Contactos</h2>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="contact-icon">
+  <iconify-icon icon="mdi:map-marker"></iconify-icon>
+</div>
+        <div class="contact-text">
+          <strong>Morada</strong>
+          <span>Rua Principal do Muchina, Maputo — Moçambique</span>
+        </div>  
+      </div>
+      <div class="contact-item">
+       <div class="contact-icon">
+  <iconify-icon icon="mdi:phone"></iconify-icon>
+</div>
+        <div class="contact-text">
+          <strong>Telefone / WhatsApp</strong>
+          <span>+258 84 52469 58</span>
+        </div>
+      </div> 
+      <div class="contact-item">
+        <div class="contact-icon">
+  <iconify-icon icon="mdi:email-outline"></iconify-icon>
+</div>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <span>reprografiantila2026@gmail.com</span>
+        </div>
+      </div> 
+      <div class="contact-item">
+        <div class="contact-icon">
+  <iconify-icon icon="mdi:clock-outline"></iconify-icon>
+</div>
+        <div class="contact-text">
+          <strong>Horário de Funcionamento</strong>
+          <span>Segunda a Sexta: 07h – 17h<br>Sábado: 07h – 12h</span>
+        </div>
+      </div>
+    </div>  
+
+    <div class="reveal">
+      <form class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" id="from_name" placeholder="O seu nome" required/>
+        </div>
+      <div class="form-group">
+  <label>Email ou Telefone</label>
+  <input type="text" id="contact" placeholder="contacto@email.com ou +258..." required/>
+</div>
+
+<div class="form-group">
+  <label>Serviço de interesse</label>
+  <select id="service" required>
+    <option value="">Selecionar serviço...</option>
+    <option>Impressão</option>
+    <option>Digitação</option>
+    <option>Scanner / Digitalização</option>
+    <option>Design Gráfico</option>
+    <option>Fotocópia</option>
+    <option>Encadernação</option>
+    <option>Apresentações</option>
+    <option>Serviços Online</option>
+    <option>Material Didático</option>
+    <option>Manutenção de Computadores</option>
+    <option>Outro</option>
+  </select>
+</div>  
+        <div class="form-group"> 
+
+          <label>Mensagem</label> 
+
+         <textarea id="message" placeholder="Descreva o seu pedido ou dúvida..." required></textarea> 
+
+        </div>
+
+        <button type="submit" class="btn-primary">Enviar Mensagem</button>
+      </form> 
+    </div>
+  </div>
+</section>    
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <strong>Reprografia Ntila</strong> — Todos os direitos reservados. Feito para melhor servir.</p>
+</footer>
+ 
+<!-- WhatsApp FAB --> 
+<a href="https://wa.me/258845246958" class="whatsapp-fab" target="_blank" title="Fale no WhatsApp"><iconify-icon icon="mdi:whatsapp"></iconify-icon></a>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> 
+
+<script src="script.js"></script> 
+
+</body> 
+
+</html>       
+  
+
+

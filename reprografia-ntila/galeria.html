@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c8a84b">
+<title>Galeria de Trabalhos — Reprografia Ntila</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"> 
+ <link rel="icon" href="icons/icon-512.png" type="image/png">  
+<style>
+  :root {
+    --gold: #c8a84b;
+    --gold-light: #e2c97e;
+    --gold-dim: rgba(200,168,75,0.15);
+    --dark: #0d0d0d;
+    --dark2: #141414;
+    --dark3: #1c1c1c;
+    --dark4: #252525;
+    --text: #e8e0d0;
+    --muted: #9e9483;
+    --white: #f9f5ee;
+  }   
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.15; }
+
+  /* GRAIN */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .45;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,13,0.9);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(200,168,75,0.1);
+    transition: padding .3s;
+  }
+  nav.scrolled { padding: .8rem 4rem; }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold); letter-spacing: .04em; text-decoration: none;
+  }
+  .nav-logo span { color: var(--text); font-weight: 400; }
+
+  .nav-back {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    border: 1px solid rgba(200,168,75,0.2);
+    padding: .5rem 1.2rem;
+    transition: color .25s, border-color .25s;
+  }
+  .nav-back:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* HERO DA GALERIA */
+  .gallery-hero {
+    padding: 10rem 4rem 4rem;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,168,75,0.07) 0%, transparent 65%), var(--dark2);
+    border-bottom: 1px solid rgba(200,168,75,0.08);
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  .eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold); opacity: .5; }
+
+  .gallery-hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .gallery-hero h1 em { font-style: italic; color: var(--gold); }
+
+  .gallery-hero p {
+    font-size: 1rem; color: var(--muted); line-height: 1.8;
+    max-width: 520px; margin-bottom: 2.5rem;
+  }
+
+  /* FILTROS */
+  .filters {
+    display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 3.5rem;
+  }
+
+  .filter-btn {
+    padding: .5rem 1.2rem;
+    font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+    background: transparent;
+    border: 1px solid rgba(200,168,75,0.15);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { border-color: rgba(200,168,75,0.4); color: var(--text); }
+  .filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+
+  /* MAIN CONTENT */
+  .gallery-main { padding: 0 4rem 6rem; }
+
+  /* CONTAGEM */
+  .gallery-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(200,168,75,0.08);
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .gallery-count {
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .gallery-count span { color: var(--gold); font-weight: 500; }
+
+  .view-toggle {
+    display: flex; gap: .4rem;
+  }
+  .view-btn {
+    width: 32px; height: 32px;
+    background: transparent;
+    border: 1px solid rgba(200,168,75,0.15);
+    color: var(--muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .85rem;
+    transition: all .2s;
+  }
+  .view-btn.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+
+  /* GRID */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .gallery-grid.list-view {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* CARD */
+  .gallery-card {
+    background: var(--dark2);
+    border: 1px solid rgba(200,168,75,0.07);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+    position: relative;
+  }
+
+  .gallery-card:hover {
+    border-color: rgba(200,168,75,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .gallery-card.hidden { display: none; }
+
+  /* IMAGEM */
+  .card-img {
+    position: relative;
+    overflow: hidden;
+    background: var(--dark3);
+  }
+
+  .gallery-grid:not(.list-view) .card-img { height: 220px; }
+  .gallery-grid.list-view .card-img { width: 200px; height: 160px; flex-shrink: 0; }
+
+  .gallery-grid.list-view .gallery-card {
+    display: flex;
+  }
+
+  .card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+  }
+
+  .gallery-card:hover .card-img img { transform: scale(1.05); }
+
+  /* PLACEHOLDER quando não há imagem */
+  .card-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: .7rem;
+    background: var(--dark3);
+    border: 2px dashed rgba(200,168,75,0.12);
+    transition: border-color .3s, background .3s;
+    position: relative;
+  }
+
+  .gallery-card:hover .card-placeholder {
+    border-color: rgba(200,168,75,0.3);
+    background: var(--dark4);
+  }
+
+  .placeholder-icon {
+    font-size: 2.2rem; opacity: .25; color: var(--gold);
+  }
+
+  .placeholder-text {
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); opacity: .6;
+  }
+
+  /* UPLOAD OVERLAY no placeholder */
+  .upload-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: .5rem;
+    background: rgba(200,168,75,0.06);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+
+  .gallery-card:hover .upload-overlay { opacity: 1; }
+
+  .upload-overlay span {
+    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .upload-overlay svg {
+    width: 22px; height: 22px;
+    color: var(--gold);
+    stroke: currentColor; fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* OVERLAY ao passar o rato em imagens reais */
+  .img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 60%);
+    opacity: 0; transition: opacity .3s;
+    display: flex; align-items: flex-end; padding: 1rem;
+  }
+
+  .gallery-card:hover .img-overlay { opacity: 1; }
+
+  .img-overlay-actions {
+    display: flex; gap: .6rem;
+  }
+
+  .img-action {
+    width: 34px; height: 34px;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.4);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: .85rem;
+    cursor: pointer; transition: background .2s;
+  }
+  .img-action:hover { background: rgba(200,168,75,0.35); }
+
+  /* TAG categoria */
+  .card-tag {
+    position: absolute; top: .7rem; left: .7rem;
+    padding: .25rem .75rem;
+    background: rgba(13,13,13,0.85);
+    border: 1px solid rgba(200,168,75,0.25);
+    font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); backdrop-filter: blur(4px);
+  }
+
+  /* CORPO DO CARD */
+  .card-body {
+    padding: 1.2rem 1.4rem 1.4rem;
+    flex: 1;
+  }
+
+  .card-body h3 {
+    font-size: 1.1rem; color: var(--white); margin-bottom: .4rem;
+  }
+
+  .card-body p {
+    font-size: .82rem; color: var(--muted); line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: .8rem;
+    border-top: 1px solid rgba(200,168,75,0.08);
+  }
+
+  .card-service-label {
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card-wa {
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+    color: #4CAF50; text-decoration: none;
+    border: 1px solid rgba(76,175,80,0.2); padding: .35rem .8rem;
+    transition: background .2s;
+  }
+  .card-wa:hover { background: rgba(76,175,80,.1); }
+
+  /* UPLOAD INPUT (invisível) */
+  .file-input { display: none; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.96);
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox.open { display: flex; }
+
+  .lightbox-inner {
+    position: relative;
+    max-width: 900px; width: 100%;
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+  }
+
+  .lightbox-img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border: 1px solid rgba(200,168,75,0.15);
+  }
+
+  .lightbox-caption {
+    padding: 1rem 0 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .lightbox-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--white);
+  }
+
+  .lightbox-tag {
+    font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .lightbox-close {
+    position: absolute; top: -2rem; right: 0;
+    font-size: 1.4rem; color: var(--muted);
+    background: none; border: none; cursor: pointer;
+    transition: color .2s;
+  }
+  .lightbox-close:hover { color: var(--white); }
+
+  .lightbox-nav {
+    display: flex; gap: .6rem; margin-top: .8rem; justify-content: center;
+  }
+
+  .lb-nav-btn {
+    width: 40px; height: 40px;
+    background: rgba(200,168,75,0.1);
+    border: 1px solid rgba(200,168,75,0.2);
+    color: var(--gold); font-size: 1rem;
+    cursor: pointer; transition: background .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb-nav-btn:hover { background: rgba(200,168,75,0.25); }
+
+  /* CTA INFERIOR */
+  .gallery-cta {
+    margin-top: 5rem;
+    padding: 4rem;
+    background: var(--dark2);
+    border: 1px solid rgba(200,168,75,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; flex-wrap: wrap;
+  }
+
+  .gallery-cta h3 {
+    font-size: 1.8rem; color: var(--white); margin-bottom: .5rem;
+  }
+
+  .gallery-cta p { font-size: .9rem; color: var(--muted); }
+
+  .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .9rem 2rem; background: var(--gold); color: var(--dark);
+    font-family: 'DM Sans', sans-serif; font-size: .82rem;
+    font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background .25s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .9rem 2rem; background: transparent; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: .82rem;
+    font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(200,168,75,0.3); cursor: pointer;
+    transition: border-color .25s, color .25s, transform .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .gallery-hero { padding: 8rem 1.5rem 3rem; }
+    .gallery-main { padding: 0 1.5rem 4rem; }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .gallery-grid.list-view .gallery-card { flex-direction: column; }
+    .gallery-grid.list-view .card-img { width: 100%; height: 180px; }
+    .gallery-cta { padding: 2rem 1.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .filters { gap: .4rem; }
+    .filter-btn { font-size: .7rem; padding: .4rem .9rem; }
+  }  
+
+  body:not(.admin) .upload-overlay {
+  display: none;
+}
+
+body:not(.admin) .file-input {
+  pointer-events: none;
+}  
+
+.admin-btn {
+  background: #0d0d0d;
+  color: #0d0d0d;
+  padding: 0.5rem 1rem;
+  border: none;
+  cursor: pointer;
+} 
+
+body:not(.admin) .admin-btn {
+  display: calc();
+}  
+
+/* =========================================================
+   FOOTER
+========================================================= */
+footer {
+  background: var(--ink);
+
+  color: rgba(255,255,255,0.5);
+
+  text-align: center;
+
+  padding: 1rem 5%;
+
+  font-size: 0.85rem;
+}
+
+footer strong {
+  color: var(--gold);
+} 
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Ntila<span> Reprografia</span></a>
+
+  <a href="index.html" class="nav-back">← Voltar ao site</a>
+
+  <button onclick="loginAdmin()" class="nav-back admin-btn"></button>
+</nav> 
+
+<!-- HERO -->
+<div class="gallery-hero">
+  <div class="eyebrow">Os nossos trabalhos</div>
+  <h1>Galeria de<br><em>Serviços</em></h1>
+  <p>Uma colecção dos trabalhos realizados com dedicação e qualidade. Cada imagem representa o nosso compromisso com a excelência.</p>
+
+  <!-- FILTROS -->
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="todos" onclick="filterCards('todos', this)">Todos</button>
+    <button class="filter-btn" data-filter="impressao" onclick="filterCards('impressao', this)">Impressão</button>
+    <button class="filter-btn" data-filter="design" onclick="filterCards('design', this)">Design Gráfico</button>
+    <button class="filter-btn" data-filter="encadernacao" onclick="filterCards('encadernacao', this)">Encadernação</button>
+    <button class="filter-btn" data-filter="digitalizacao" onclick="filterCards('digitalizacao', this)">Digitalização</button>
+    <button class="filter-btn" data-filter="cartoes" onclick="filterCards('cartoes', this)">Cartões</button>
+    <button class="filter-btn" data-filter="powerpoint" onclick="filterCards('powerpoint', this)">Apresentações</button>
+    <button class="filter-btn" data-filter="outros" onclick="filterCards('outros', this)">Outros</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="gallery-main">
+  <div class="gallery-meta reveal">
+    <div class="gallery-count">A mostrar <span id="countVisible">12</span> trabalhos</div>
+    <div class="view-toggle">
+      <button class="view-btn active" id="gridViewBtn" title="Grelha" onclick="setView('grid')">⊞</button>
+      <button class="view-btn" id="listViewBtn" title="Lista" onclick="setView('list')">☰</button>
+    </div>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- CARD 1 -->
+    <div class="gallery-card reveal" data-category="impressao" data-index="0">
+      <div class="card-img" id="img-0">
+        <div class="card-placeholder" onclick="triggerUpload(0)">
+          <div class="placeholder-icon">🖨️</div>
+          <div class="placeholder-text">Impressão Colorida</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div> 
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-0" accept="image/*" onchange="loadImage(0, this)">
+      <span class="card-tag">Impressão</span>
+      <div class="card-body">
+        <h3>Impressão A3 Colorida</h3>
+        <p>Impressão de alta resolução em formato A3, ideal para cartazes, mapas e documentos técnicos a cores.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Impressão · A3</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Vi%20o%20vosso%20trabalho%20de%20Impressão%20e%20gostaria%20de%20saber%20mais." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div> 
+
+    <!-- CARD 2 -->
+    <div class="gallery-card reveal" data-category="design" data-index="1">
+      <div class="card-img" id="img-1">
+        <div class="card-placeholder" onclick="triggerUpload(1)">
+          <div class="placeholder-icon">🎨</div>
+          <div class="placeholder-text">Design Gráfico</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div> 
+        </div>     
+      </div>  
+      <input type="file" class="file-input" id="file-1" accept="image/*" onchange="loadImage(1, this)">
+      <span class="card-tag">Design</span>
+      <div class="card-body">
+        <h3>Cartaz Publicitário</h3>
+        <p>Criação de cartazes promocionais com identidade visual forte, tipografia cuidada e layout profissional.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Design · Banner</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Gostaria%20de%20encomendar%20um%20Design%20Gráfico." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="gallery-card reveal" data-category="encadernacao" data-index="2">
+      <div class="card-img" id="img-2">
+        <div class="card-placeholder" onclick="triggerUpload(2)">
+          <div class="placeholder-icon">📚</div>
+          <div class="placeholder-text">Encadernação</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-2" accept="image/*" onchange="loadImage(2, this)">
+      <span class="card-tag">Encadernação</span>
+      <div class="card-body">
+        <h3>Tese com Capa Dura</h3>
+        <p>Encadernação profissional com capa dura personalizada, ideal para teses, monografias e relatórios.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Encad. · Capa Dura</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20encadernação%20para%20a%20minha%20tese." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="gallery-card reveal" data-category="cartoes" data-index="3">
+      <div class="card-img" id="img-3">
+        <div class="card-placeholder" onclick="triggerUpload(3)">
+          <div class="placeholder-icon">🪪</div>
+          <div class="placeholder-text">Cartões de Visita</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-3" accept="image/*" onchange="loadImage(3, this)">
+      <span class="card-tag">Cartões</span>
+      <div class="card-body">
+        <h3>Cartões de Visita</h3>
+        <p>Cartões de visita com design personalizado, impressão de alta qualidade e acabamentos profissionais.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Cartões · Visita</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Quero%20encomendar%20cartões%20de%20visita." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="gallery-card reveal" data-category="powerpoint" data-index="4">
+      <div class="card-img" id="img-4">
+        <div class="card-placeholder" onclick="triggerUpload(4)">
+          <div class="placeholder-icon">📊</div>
+          <div class="placeholder-text">PowerPoint</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>   
+      </div>
+      <input type="file" class="file-input" id="file-4" accept="image/*" onchange="loadImage(4, this)">
+      <span class="card-tag">Apresentações</span>
+      <div class="card-body">
+        <h3>Apresentação Académica</h3>
+        <p>Criação de slides profissionais para defesa de tese, reuniões e eventos com design limpo e coerente.</p>
+        <div class="card-footer">
+          <span class="card-service-label">PowerPoint · Académico</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20uma%20apresentação%20PowerPoint." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>    
+
+    <!-- CARD 6 -->
+    <div class="gallery-card reveal" data-category="digitalizacao" data-index="5">
+      <div class="card-img" id="img-5">
+        <div class="card-placeholder" onclick="triggerUpload(5)">
+          <div class="placeholder-icon">🔍</div>
+          <div class="placeholder-text">Digitalização</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>     
+      <input type="file" class="file-input" id="file-5" accept="image/*" onchange="loadImage(5, this)">
+      <span class="card-tag">Digitalização</span>
+      <div class="card-body">
+        <h3>Arquivo Digitalizado</h3>
+        <p>Digitalização de documentos históricos, certidões e fotos em alta resolução, exportação em PDF.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Scanner · PDF</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20digitalização%20de%20documentos." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 7 -->
+    <div class="gallery-card reveal" data-category="design" data-index="6">
+      <div class="card-img" id="img-6">
+        <div class="card-placeholder" onclick="triggerUpload(6)">
+          <div class="placeholder-icon">🖼️</div>
+          <div class="placeholder-text">Flyers</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-6" accept="image/*" onchange="loadImage(6, this)">
+      <span class="card-tag">Design</span>
+      <div class="card-body">
+        <h3>Flyers & Panfletos</h3>
+        <p>Design e impressão de flyers publicitários para eventos, promoções e campanhas de marketing.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Design · Flyer</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Quero%20encomendar%20flyers." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 8 -->
+    <div class="gallery-card reveal" data-category="impressao" data-index="7">
+      <div class="card-img" id="img-7">
+        <div class="card-placeholder" onclick="triggerUpload(7)">
+          <div class="placeholder-icon">📄</div>
+          <div class="placeholder-text">Material Didáctico</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-7" accept="image/*" onchange="loadImage(7, this)">
+      <span class="card-tag">Impressão</span>
+      <div class="card-body">
+        <h3>Material Didáctico</h3>
+        <p>Impressão de fichas, testes, cadernos e material educativo para escolas e centros de formação.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Impressão · Educação</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20impressão%20de%20material%20didáctico." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 9 -->
+    <div class="gallery-card reveal" data-category="encadernacao" data-index="8">
+      <div class="card-img" id="img-8">
+        <div class="card-placeholder" onclick="triggerUpload(8)">
+          <div class="placeholder-icon">📋</div>
+          <div class="placeholder-text">Encad. Espiral</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-8" accept="image/*" onchange="loadImage(8, this)">
+      <span class="card-tag">Encadernação</span>
+      <div class="card-body">
+        <h3>Encadernação em Espiral</h3>
+        <p>Encadernação com espiral metálica ou plástica, ideal para relatórios, apostilas e manuais de formação.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Encad. · Espiral</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20encadernação%20em%20espiral." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>   
+
+    <!-- CARD 10 -->
+    <div class="gallery-card reveal" data-category="design" data-index="9">
+      <div class="card-img" id="img-9">
+        <div class="card-placeholder" onclick="triggerUpload(9)">
+          <div class="placeholder-icon">🏷️</div>
+          <div class="placeholder-text">Logótipos</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-9" accept="image/*" onchange="loadImage(9, this)">
+      <span class="card-tag">Design</span>
+      <div class="card-body">
+        <h3>Criação de Logótipos</h3>
+        <p>Design de identidade visual e logótipos para empresas, marcas pessoais e organizações.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Design · Identidade</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Quero%20criar%20um%20logótipo." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 11 -->
+    <div class="gallery-card reveal" data-category="cartoes" data-index="10">
+      <div class="card-img" id="img-10">
+        <div class="card-placeholder" onclick="triggerUpload(10)">
+          <div class="placeholder-icon">🏅</div>
+          <div class="placeholder-text">Etiquetas</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-10" accept="image/*" onchange="loadImage(10, this)">
+      <span class="card-tag">Cartões</span>
+      <div class="card-body">
+        <h3>Etiquetas & Autocolantes</h3>
+        <p>Etiquetas personalizadas para produtos, eventos e empresas. Autocolantes de alta durabilidade.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Etiquetas · Custom</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20etiquetas%20personalizadas." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 12 -->
+    <div class="gallery-card reveal" data-category="outros" data-index="11">
+      <div class="card-img" id="img-11">
+        <div class="card-placeholder" onclick="triggerUpload(11)">
+          <div class="placeholder-icon">✨</div>
+          <div class="placeholder-text">Trabalho Especial</div>
+          <div class="upload-overlay">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span>Adicionar foto</span>
+          </div>
+        </div>
+      </div>
+      <input type="file" class="file-input" id="file-11" accept="image/*" onchange="loadImage(11, this)">
+      <span class="card-tag">Outros</span>
+      <div class="card-body">
+        <h3>Serviços Personalizados</h3>
+        <p>Trabalhos especiais adaptados às necessidades específicas de cada cliente. Orçamento sem compromisso.</p>
+        <div class="card-footer">
+          <span class="card-service-label">Personalizado</span>
+          <a href="https://wa.me/258845246958?text=Olá!%20Tenho%20um%20pedido%20especial." target="_blank" class="card-wa"> Pedir</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- fim gallery-grid -->
+
+  <!-- CTA -->
+  <div class="gallery-cta reveal">
+    <div>
+      <h3>Não encontrou o que procura?</h3>
+      <p>Entre em contacto e encontramos a solução certa para si.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="https://wa.me/258845246958?text=Olá!%20Preciso%20de%20informações%20sobre%20os%20vossos%20serviços." target="_blank" class="btn-primary">  Falar no WhatsApp</a>
+      <a href="contactos.html" class="btn-outline"> Enviar mensagem →</a>
+    </div>
+  </div>
+
+</div><!-- fim gallery-main -->
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption">
+      <div>
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-tag" id="lightboxTag"></div>
+      </div>
+      <a href="https://wa.me/258845246958" target="_blank" class="card-wa"><iconify-icon icon="mdi:whatsapp"></iconify-icon>
+WhatsApp
+
+</a> Pedir este serviço</a>
+    </div>
+    <div class="lightbox-nav">
+      <button class="lb-nav-btn" onclick="lightboxPrev()">←</button>
+      <button class="lb-nav-btn" onclick="lightboxNext()">→</button>
+    </div>
+  </div>
+</div> 
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Upload de imagem
+function triggerUpload(index) {
+  if (!isAdmin) {
+    alert("Apenas o administrador pode adicionar imagens.");
+    return;
+  }
+  document.getElementById('file-' + index).click();
+}
+
+  function loadImage(index, input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const container = document.getElementById('img-' + index);
+      // guardar título e categoria
+      const card = container.closest('.gallery-card');
+      const title = card.querySelector('h3').textContent;
+      const tag = card.querySelector('.card-tag').textContent;
+
+      container.innerHTML = `
+        <img src="${e.target.result}" alt="${title}" onclick="openLightbox(${index})">
+        <div class="img-overlay">
+          <div class="img-overlay-actions">
+            <div class="img-action" onclick="openLightbox(${index})" title="Ver">🔍</div>
+            <div class="img-action" onclick="removeImage(${index})" title="Remover">✕</div>
+          </div>
+        </div>
+      `;
+      imageData[index] = { src: e.target.result, title, tag };
+      updateCount();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function removeImage(index) {
+    const container = document.getElementById('img-' + index);
+    const card = container.closest('.gallery-card');
+    const icon = card.querySelector('[data-category]') ? '🖼️' : '🖼️';
+    const icons = ['🖨️','🎨','📚','🪪','📊','🔍','🖼️','📄','📋','🏷️','🏅','✨'];
+    const names = ['Impressão Colorida','Design Gráfico','Encadernação','Cartões de Visita','PowerPoint','Digitalização','Flyers','Material Didáctico','Encad. Espiral','Logótipos','Etiquetas','Trabalho Especial'];
+    container.innerHTML = `
+      <div class="card-placeholder" onclick="triggerUpload(${index})">
+        <div class="placeholder-icon">${icons[index]}</div>
+        <div class="placeholder-text">${names[index]}</div>
+        <div class="upload-overlay">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          <span>Adicionar foto</span>
+        </div>
+      </div>`;
+    imageData[index] = null;
+    updateCount();
+  }
+
+  // Estado das imagens para o lightbox
+  const imageData = new Array(12).fill(null);
+
+  // Lightbox
+  let currentLightbox = 0;
+
+  function openLightbox(index) {
+    if (!imageData[index]) return;
+    currentLightbox = index;
+    document.getElementById('lightboxImg').src = imageData[index].src;
+    document.getElementById('lightboxTitle').textContent = imageData[index].title;
+    document.getElementById('lightboxTag').textContent = imageData[index].tag;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(e) {
+    if (e && e.target !== document.getElementById('lightbox') && !e.target.classList.contains('lightbox-close')) return;
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function lightboxNext() {
+    let next = currentLightbox;
+    for (let i = 1; i <= 12; i++) {
+      const idx = (currentLightbox + i) % 12;
+      if (imageData[idx]) { next = idx; break; }
+    }
+    if (next !== currentLightbox) openLightbox(next);
+  }
+
+  function lightboxPrev() {
+    let prev = currentLightbox;
+    for (let i = 1; i <= 12; i++) {
+      const idx = (currentLightbox - i + 12) % 12;
+      if (imageData[idx]) { prev = idx; break; }
+    }
+    if (prev !== currentLightbox) openLightbox(prev);
+  }
+
+  // Teclado no lightbox
+  document.addEventListener('keydown', (e) => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')});
+    if (e.key === 'ArrowRight') lightboxNext();
+    if (e.key === 'ArrowLeft') lightboxPrev();
+  });
+
+  // Filtros
+  function filterCards(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      if (category === 'todos' || card.dataset.category === category) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    updateCount();
+  }
+
+  // Contagem
+  function updateCount() {
+    const visible = document.querySelectorAll('.gallery-card:not(.hidden)').length;
+    document.getElementById('countVisible').textContent = visible;
+  }
+
+  // Vista grelha / lista
+  function setView(mode) {
+    const grid = document.getElementById('galleryGrid');
+    const gridBtn = document.getElementById('gridViewBtn');
+    const listBtn = document.getElementById('listViewBtn');
+    if (mode === 'list') {
+      grid.classList.add('list-view');
+      listBtn.classList.add('active');
+      gridBtn.classList.remove('active');
+    } else {
+      grid.classList.remove('list-view');
+      gridBtn.classList.add('active');
+      listBtn.classList.remove('active');
+    }
+  }
+</script> 
+<script>
+function loginAdmin() {
+  const pass = prompt("Digite a senha de administrador:");
+
+  if (pass === "tonydjimtony@gmail.com2026") {
+    isAdmin = true;
+    alert("Modo administrador ativado!");
+
+    document.body.classList.add("admin");
+
+    // mostrar botão admin
+    document.querySelector(".admin-btn").style.display = "inline-flex";
+  } else {
+    alert("Senha incorreta!");
+  }
+} 
+</script> 
+</body>
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <strong>Reprografia Ntila</strong> — Todos os direitos reservados. Feito para melhor servir.</p>
+</footer>
+ 
+<!-- WhatsApp FAB --> 
+<a href="https://wa.me/258845246958" class="whatsapp-fab" target="_blank" title="Fale no WhatsApp"><iconify-icon icon="mdi:whatsapp"></iconify-icon></a>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> 
+
+<script src="script.js"></script> 
+
+</body> 
+
+</html>  

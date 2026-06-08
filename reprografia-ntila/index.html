@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reprografia Ntila</title>  
+  <link rel="icon" href="icons/icon-512.png" type="image/png">  
+
+ <meta name="theme-color" content="#0f172a"> 
+  <title>Reprografia Ntila</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script> 
+
+ <link rel="stylesheet" href="estilo.css">         
+  <!-- PWA CONFIG -->
+<!-- PWA CONFIGURAÇÃO -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c8a84b"> 
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ntila">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>   
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => {
+        console.log('PWA ativa ✔', reg.scope);
+      })
+      .catch(err => {
+        console.log('Erro SW:', err);
+      });
+  });
+}
+</script>
+ 
+<div id="pwa-banner" style="display:none; position:fixed; bottom:80px; left:50%; transform:translateX(-50%); z-index:9999; background:#1a1a1a; border:1px solid #c8a84b; border-radius:16px; padding:14px 20px; width:calc(100% - 40px); max-width:420px; display:flex; align-items:center; gap:14px;">
+
+  <div style="width:48px;height:48px;border-radius:12px;background:#c8a84b;display:flex;align-items:center;justify-content:center;">
+    <iconify-icon icon="mdi:printer" style="font-size:28px;color:#0d0d0d;"></iconify-icon>
+  </div>
+
+  <div style="flex:1">
+    <p style="margin:0;color:#fff;font-weight:600;">Instalar Reprografia Ntila</p>
+    <p style="margin:0;color:#aaa;font-size:12px;">Funciona offline como app</p>
+  </div>
+
+  <button id="pwa-install-btn" style="background:#c8a84b;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;">Instalar</button>
+  <button id="pwa-dismiss-btn" style="background:transparent;color:#aaa;border:none;">X</button>
+
+</div>   
+
+<script>
+let deferredPrompt;
+
+const banner = document.getElementById('pwa-banner');
+const installBtn = document.getElementById('pwa-install-btn');
+const dismissBtn = document.getElementById('pwa-dismiss-btn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); 
+  deferredPrompt = e;
+
+  setTimeout(() => {
+    banner.style.display = 'flex';
+  }, 3000);
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+
+  deferredPrompt.prompt();
+  const result = await deferredPrompt.userChoice;
+
+  if (result.outcome === 'accepted') {
+    banner.style.display = 'none';
+  }
+
+  deferredPrompt = null;
+});
+
+dismissBtn.addEventListener('click', () => {
+  banner.style.display = 'none';
+});
+</script> 
+
+<body> 
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="nav-logo">
+        Reprografia <span>Ntila</span>
+    </div>
+
+```
+<!-- BOTÃO MENU -->
+<button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<!-- LINKS -->
+<ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Início</a></li>
+    <li><a href="servicos.html">Serviços</a></li>
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="contactos.html">Contactos</a></li>
+    <li><a href="galeria.html">Galeria</a></li>
+</ul>
+
+</nav>  
+
+
+<!-- ── HERO SIMPLES ── -->
+<section id="inicio" class="hero-section">
+
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <span class="hero-tag">Bem-vindo à Reprografia Ntila</span>
+
+    <h1 class="hero-title">
+      Qualidade que se vê<br>
+      em cada impressão
+    </h1>
+
+    <p class="hero-sub">
+      Soluções completas de impressão, cópias, encadernação, digitalização e design gráfico.
+      Atendimento rápido, profissional e acessível.
+    </p> 
+
+    <div class="hero-buttons">
+
+      <a href="servicos.html" class="btn-primary">
+        Ver Serviços
+ 
+      </a> 
+
+    </div> 
+
+  </div>  
+
+  </div> 
+ 
+ 
+
+  <div class="slide-dots" id="dots"></div>   
+</section>       
+
+<section id="servicos-destaque">
+    <div class="container">
+        <h2>Serviços em Destaque</h2>
+        <p>Qualidade, dedicação e responsabilidade em cada serviço.</p>
+
+        <div class="servicos-grid">
+
+            <div class="servico-card">
+     <div class="card-icon">
+  <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="24" width="48" height="26" rx="4" fill="#2563eb" opacity="0.9"></rect>
+  <rect x="14" y="20" width="36" height="8" rx="2" fill="#1d4ed8"></rect>
+  <rect x="18" y="50" width="28" height="8" rx="2" fill="#e2e8f0"></rect>
+  <rect x="22" y="52" width="20" height="4" rx="1" fill="white"></rect>
+  <rect x="18" y="50" width="28" height="2" rx="1" fill="#cbd5e1"></rect>
+  <rect x="14" y="31" width="36" height="14" rx="2" fill="#1e3a8a"></rect>
+  <rect x="16" y="33" width="32" height="10" rx="1" fill="#1e40af" opacity="0.6"></rect>
+  <circle cx="44" cy="31" r="2.5" fill="#22d3ee"></circle>
+  <circle cx="50" cy="31" r="2.5" fill="#4ade80"></circle>
+  <rect x="10" y="36" width="6" height="2" rx="1" fill="#60a5fa"></rect>
+  <rect x="48" y="36" width="6" height="2" rx="1" fill="#60a5fa"></rect>
+</svg>  
+</div> 
+                <h3>Impressão</h3>
+                <p>Impressões a preto e branco e a cores com excelente qualidade.</p>
+            </div>
+
+            <div class="servico-card">
+<div class="card-icon">
+  <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="26" width="52" height="30" rx="4" fill="#374151"></rect>
+  <rect x="10" y="20" width="30" height="10" rx="2" fill="#4b5563"></rect>
+  <rect x="12" y="22" width="26" height="6" rx="1" fill="#6b7280"></rect>
+  <rect x="6" y="38" width="52" height="4" rx="0" fill="#1f2937"></rect>
+  <rect x="14" y="42" width="24" height="8" rx="1" fill="white"></rect>
+  <rect x="16" y="43" width="20" height="1.5" rx="1" fill="#9ca3af"></rect>
+  <rect x="16" y="46" width="14" height="1.5" rx="1" fill="#9ca3af"></rect>
+  <rect x="16" y="49" width="17" height="1.5" rx="1" fill="#9ca3af"></rect>
+  <rect x="42" y="42" width="10" height="10" rx="2" fill="#2563eb"></rect>
+  <circle cx="47" cy="47" r="3" fill="white"></circle>
+  <rect x="10" y="29" width="8" height="5" rx="1" fill="#9ca3af"></rect>
+  <rect x="20" y="29" width="5" height="5" rx="1" fill="#9ca3af"></rect>
+  <circle cx="52" cy="30" r="3" fill="#22c55e"></circle>
+</svg> 
+</div>
+                <h3>Fotocópias</h3>
+                <p>Fotocópias rápidas e económicas para estudantes e empresas.</p>
+            </div>
+
+            <div class="servico-card">
+               <div class="card-icon">
+  <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="6" y="22" width="52" height="30" rx="4" fill="#1e293b"></rect>
+  <rect x="8" y="24" width="48" height="26" rx="3" fill="#334155"></rect>
+  <rect x="10" y="26" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="20" y="26" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="30" y="26" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="40" y="26" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="50" y="26" width="4" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="10" y="33" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="20" y="33" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="30" y="33" width="8" height="5" rx="1.5" fill="#60a5fa"></rect>
+  <rect x="40" y="33" width="8" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="50" y="33" width="4" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="12" y="40" width="6" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="20" y="40" width="24" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="46" y="40" width="6" height="5" rx="1.5" fill="#475569"></rect>
+  <rect x="10" y="26" width="44" height="1" rx="0.5" fill="rgba(255,255,255,0.05)"></rect>
+  <text x="32" y="37" font-size="5" fill="white" text-anchor="middle" font-family="monospace" opacity="0.8">A</text>
+</svg> 
+</div>  
+                <h3>Digitação</h3>
+                <p>Digitação profissional de documentos académicos e empresariais.</p>
+            </div>
+
+            <div class="servico-card">
+                <div class="card-icon">
+ <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+  <rect x="14" y="8" width="36" height="48" rx="3" fill="#dc2626"></rect>
+  <rect x="14" y="8" width="6" height="48" rx="3" fill="#991b1b"></rect>
+  <rect x="18" y="8" width="2" height="48" fill="#7f1d1d" opacity="0.5"></rect>
+  <rect x="22" y="14" width="24" height="2" rx="1" fill="rgba(255,255,255,0.5)"></rect>
+  <rect x="22" y="18" width="20" height="1.5" rx="1" fill="rgba(255,255,255,0.3)"></rect>
+  <rect x="22" y="21" width="22" height="1.5" rx="1" fill="rgba(255,255,255,0.3)"></rect>
+  <rect x="22" y="24" width="18" height="1.5" rx="1" fill="rgba(255,255,255,0.3)"></rect>
+  <rect x="22" y="38" width="24" height="8" rx="1" fill="rgba(255,255,255,0.15)"></rect>
+  <ellipse cx="8" cy="14" rx="4" ry="3" fill="#6b7280"></ellipse>
+  <ellipse cx="8" cy="24" rx="4" ry="3" fill="#6b7280"></ellipse>
+  <ellipse cx="8" cy="34" rx="4" ry="3" fill="#6b7280"></ellipse>
+  <ellipse cx="8" cy="44" rx="4" ry="3" fill="#6b7280"></ellipse>
+  <ellipse cx="8" cy="54" rx="4" ry="3" fill="#6b7280"></ellipse>
+  <line x1="8" y1="17" x2="8" y2="21" stroke="#4b5563" stroke-width="2"></line>
+  <line x1="8" y1="27" x2="8" y2="31" stroke="#4b5563" stroke-width="2"></line>
+  <line x1="8" y1="37" x2="8" y2="41" stroke="#4b5563" stroke-width="2"></line>
+  <line x1="8" y1="47" x2="8" y2="51" stroke="#4b5563" stroke-width="2"></line>
+</svg> 
+</div>
+                <h3>Encadernação</h3>
+                <p>Encadernação elegante e resistente para trabalhos e relatórios.</p>
+            </div>
+
+        </div>
+
+        <div class="center">
+            <a href="servicos.html" class="btn-primary">
+                Ver Todos os Serviços
+            </a>
+        </div>
+    </div>
+</section> 
+
+
+
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 <strong>Reprografia Ntila</strong> — Todos os direitos reservados. Feito para melhor servir.</p>
+</footer>
+ 
+<a href="#" class="whatsapp-fab" onclick="openWhatsApp()">
+  <iconify-icon icon="mdi:whatsapp"></iconify-icon>
+</a>
+
+<script>
+function openWhatsApp() {
+  let mensagem = "Olá! Gostaria de mais informações sobre os serviços da Reprografia Ntila.";
+  let url = "https://wa.me/258845246958?text=" + encodeURIComponent(mensagem);
+  window.open(url, "_blank");
+}
+</script> 
+
+<script>
+function solicitarServico(servico){
+
+    let mensagem =
+`Saudações!
+
+Solicito o serviço de ${servico}.
+
+Gostaria de receber mais informações sobre preços, prazo de execução e forma de envio dos ficheiros.
+
+Muito obrigado.`;
+
+    let url =
+`https://wa.me/258845246958?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, '_blank');
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script> 
+
+<script src="script.js"></script>   
+
+
+
+</body> 
+
+</html>   
+
+

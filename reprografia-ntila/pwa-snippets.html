@@ -1,0 +1,123 @@
+<!-- ============================================================
+     PASSO 1 — Adiciona estas linhas dentro do <head> do index.html
+     ============================================================ -->
+
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#c8a84b"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Ntila"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+
+
+<!-- ============================================================
+     PASSO 2 — Botão de instalação (coloca antes do </body>)
+     Podes posicioná-lo onde quiseres — aqui está como um banner
+     que aparece no fundo do ecrã apenas quando disponível.
+     ============================================================ -->
+
+<!-- Banner de instalação PWA -->
+<div id="pwa-banner" style="
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background: #1a1a1a;
+  border: 1px solid #c8a84b;
+  border-radius: 16px;
+  padding: 14px 20px;
+  width: calc(100% - 40px);
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  gap: 14px;
+  font-family: 'DM Sans', sans-serif;
+">
+  <div style="
+    width: 48px; height: 48px; border-radius: 12px;
+    background: #c8a84b; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  ">
+    <iconify-icon icon="mdi:printer" style="font-size:28px; color:#0d0d0d;"></iconify-icon>
+  </div>
+  <div style="flex:1; min-width:0;">
+    <p style="margin:0; font-weight:600; font-size:14px; color:#ffffff;">Instalar Reprografia Ntila</p>
+    <p style="margin:2px 0 0; font-size:12px; color:#aaaaaa; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Adiciona ao ecrã inicial — funciona offline</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
+    <button id="pwa-install-btn" style="
+      background: #c8a84b; color: #0d0d0d; border: none;
+      border-radius: 8px; padding: 8px 16px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      white-space: nowrap;
+    ">Instalar</button>
+    <button id="pwa-dismiss-btn" style="
+      background: transparent; color: #888; border: 1px solid #333;
+      border-radius: 8px; padding: 6px 16px;
+      font-size: 12px; cursor: pointer;
+    ">Agora não</button>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     PASSO 3 — Script PWA (coloca ANTES do </body>,
+     após o <script src="script.js"></script> existente)
+     ============================================================ -->
+
+<script>
+/* ── Registo do Service Worker ── */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(reg => console.log('[PWA] Service Worker registado:', reg.scope))
+      .catch(err => console.warn('[PWA] Falhou:', err));
+  });
+}
+
+/* ── Botão de instalação ── */
+let deferredPrompt = null;
+const banner   = document.getElementById('pwa-banner');
+const installBtn = document.getElementById('pwa-install-btn');
+const dismissBtn = document.getElementById('pwa-dismiss-btn');
+
+/* O browser dispara este evento quando a PWA é instalável */
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+
+  /* Mostra o banner após 3 segundos (não intrusivo) */
+  setTimeout(() => {
+    banner.style.display = 'flex';
+  }, 3000);
+});
+
+/* Utilizador clica "Instalar" */
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    console.log('[PWA] App instalada!');
+    banner.style.display = 'none';
+  }
+  deferredPrompt = null;
+});
+
+/* Utilizador dispensa */
+dismissBtn.addEventListener('click', () => {
+  banner.style.display = 'none';
+  /* Não volta a mostrar nesta sessão */
+  sessionStorage.setItem('pwa-dismissed', '1');
+});
+
+/* Esconde se a app já está instalada */
+window.addEventListener('appinstalled', () => {
+  banner.style.display = 'none';
+  console.log('[PWA] App instalada com sucesso.');
+});
+</script>
